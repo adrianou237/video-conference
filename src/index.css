@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui HSL tokens, tuned to the Aurora Glass dark palette */
+    --background: 228 24% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 226 24% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 226 26% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 253 100% 69%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 226 20% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 226 20% 14%;
+    --muted-foreground: 218 12% 65%;
+
+    --accent: 189 84% 52%;
+    --accent-foreground: 226 24% 9%;
+
+    --destructive: 350 89% 71%;
+    --destructive-foreground: 226 24% 9%;
+
+    --border: 226 20% 20%;
+    --input: 226 20% 18%;
+    --ring: 253 100% 69%;
+
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-void font-sans;
+    font-feature-settings: "ss01" on, "cv01" on;
+  }
+  ::selection {
+    background: rgba(124, 92, 255, 0.35);
+  }
+}
+
+@layer components {
+  /* Glassmorphic surface used across panels/cards */
+  .glass {
+    @apply bg-void-raised/60 backdrop-blur-2xl border border-white/[0.06] shadow-glass;
+  }
+
+  .glass-strong {
+    @apply bg-void-raised/80 backdrop-blur-3xl border border-white/[0.08] shadow-glass;
+  }
+
+  /* Draggable no-select regions for the custom title bar */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Thin aurora gradient ring, used behind avatars / active-speaker frames */
+  .aurora-ring {
+    position: relative;
+  }
+  .aurora-ring::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, #7c5cff, #22d3ee, #f45cd1);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.9;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+  }
+}
